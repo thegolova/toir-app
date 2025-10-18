@@ -20,4 +20,8 @@ export const SHIFT_DICTIONARY: Dictionary<Shift> = {
     { key:'updatedAt', label:'Обновлено' },
     { key:'description', label:'Описание' },
   ],
+  filters:[
+    { field:'status', type:'select', label:'Статус' },
+    { field:'unit', type:'select', label:'Цех' },
+  ]
 };

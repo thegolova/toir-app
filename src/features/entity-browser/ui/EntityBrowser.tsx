@@ -1,5 +1,6 @@
 "use client";
 
+import UniversalTable from "@/features/table/ui/UniversalTable";
 import { useEntityStore } from "@/shared/store/entityStore";
 import type { Dictionary, BaseEntity, EntityType } from "@/shared/types";
 
@@ -11,7 +12,11 @@ export default function EntityBrowser<T extends BaseEntity<EntityType>>({ dictio
 
   return (
     <div className="p-6 grid gap-3">
-      Table
+      <UniversalTable
+        columns={dictionary.columns as { key: keyof T; title: string }[]}
+        data={rows}
+        onRowClick={(row) => select(row)}
+      />
     </div>
   );
 }

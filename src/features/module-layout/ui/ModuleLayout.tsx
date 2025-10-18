@@ -2,6 +2,7 @@
 import MainNav from './MainNav'
 import ModuleNav from './ModuleNav'
 import WorkspaceHeader from './WorkspaceHeader'
+import { SHIFT_DICTIONARY } from '@/shared/config/shift.dict'
 import { usePathname } from 'next/navigation'
 import { getSectionsFor } from '@/shared/config/modules'
 

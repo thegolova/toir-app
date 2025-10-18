@@ -9,7 +9,10 @@ export default function SectionPage({
   params: { module: string; section: string };
 }) {
   const isToir = params.module === "toir";
-  const dict = isToir && params.section === "shifts" ? SHIFT_DICTIONARY : null;
+  const dict =
+    isToir && params.section === "shifts"
+      ? SHIFT_DICTIONARY
+      : null;
   return (
     <ModuleLayout>
       {dict ? (
