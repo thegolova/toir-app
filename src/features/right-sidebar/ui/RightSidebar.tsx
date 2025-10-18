@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { useEntityStore } from "@/shared/store/entityStore";
 import type { Dictionary } from "@/shared/types";
 
@@ -11,22 +11,40 @@ type Props<T extends Record<string, unknown> & WithId> = {
 export default function RightSidebar<
   T extends Record<string, unknown> & WithId
 >({ dictionary }: Props<T>) {
-  const { selected, updateField, ui, closeSidebar } = useEntityStore();
-  const entity = selected?.entity as unknown as T | undefined;
+  const { selected, ui, closeSidebar, updateField, updateEntity } = useEntityStore();
+  const [draft, setDraft] = useState<T | undefined>(undefined);
+
+  const entity = draft;
 
   const fields = useMemo(() => dictionary.fields, [dictionary.fields]);
 
   if (!entity) {
-    return (
+  
+  useEffect(() => {
+    if (ui.sidebarOpen && selected?.entity) {
+      setDraft(selected.entity as unknown as T);
+    } else if (!ui.sidebarOpen) {
+      setDraft(undefined);
+    }
+  }, [ui.sidebarOpen, selected]);
+
+  return (
       <aside className="w-80 shrink-0 border-l bg-emerald-50/50 p-4 hidden md:block" />
     );
   }
 
+
+  useEffect(() => {
+    if (ui.sidebarOpen && selected?.entity) {
+      setDraft(selected.entity as unknown as T);
+    } else if (!ui.sidebarOpen) {
+      setDraft(undefined);
+    }
+  }, [ui.sidebarOpen, selected]);
+
   return (
     <aside
-      className={`w-80 shrink-0 border-l bg-emerald-50/50 p-4 hidden md:flex md:flex-col transition-transform duration-200 ${
-        ui.sidebarOpen ? "translate-x-0" : "translate-x-full"
-      }`}
+      className={`fixed right-0 top-0 h-full w-80 border-l bg-emerald-50/95 p-4 z-50 transition-transform duration-200 ${ui.sidebarOpen ? "translate-x-0" : "translate-x-full"}` }
     >
       <div className="text-sm font-semibold text-emerald-900/80">
         Редактирование
@@ -47,6 +65,11 @@ export default function RightSidebar<
           </label>
         ))}
       </form>
+
+      <div className="mt-4 flex gap-2">
+        <button type="button" onClick={()=> { if (selected?.entity && draft) { updateEntity(selected.type, selected.id, draft as unknown as Record<string, unknown>); } closeSidebar(); }} className="px-3 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">Сохранить</button>
+        <button type="button" onClick={()=> { closeSidebar(); }} className="px-3 py-2 rounded-lg border hover:bg-emerald-100">Отмена</button>
+      </div>
     </aside>
   );
 }

@@ -24,6 +24,7 @@ type Actions = {
   toggleSidebar: () => void;
   select: <T extends BaseEntity<EntityType>>(row: T) => void;
   updateField: (key: string, value: unknown) => void;
+  updateEntity: (type: EntityType, id: string, patch: Record<string, unknown>) => void;
 };
 
 const MOCK_SHIFTS: Shift[] = [
@@ -96,21 +97,19 @@ export const useEntityStore = create<State & Actions>((set, get) => ({
   data: { SHIFT: MOCK_SHIFTS, BRIGADE: MOCK_BRIGADES },
   selected: null,
   ui: { sidebarOpen: false },
-
   select: (row) =>
     set((state) => ({
       selected: { type: row.type, id: row.id, entity: row } as Selected,
       ui: { ...state.ui, sidebarOpen: true },
     })),
-
-  openSidebar: () =>
-    set((state) => ({ ui: { ...state.ui, sidebarOpen: true } })),
-  closeSidebar: () =>
-    set((state) => ({ ui: { ...state.ui, sidebarOpen: false } })),
-  toggleSidebar: () =>
-    set((state) => ({
-      ui: { ...state.ui, sidebarOpen: !state.ui.sidebarOpen },
-    })),
+  openSidebar: () => set((state)=> ({ ui: { ...state.ui, sidebarOpen: true } })),
+  closeSidebar: () => set((state)=> ({ ui: { ...state.ui, sidebarOpen: false } })),
+  toggleSidebar: () => set((state)=> ({ ui: { ...state.ui, sidebarOpen: !state.ui.sidebarOpen } })),
+  updateEntity: (type, id, patch) => set((state)=> {
+    const list = state.data[type].map((it) => it.id === id ? ({ ...(it as Record<string, unknown>), ...(patch as Record<string, unknown>) } as Record<string, unknown>) : (it as Record<string, unknown>));
+    const updated = list.find((it) => it.id === id)!;
+    return { data: { ...state.data, [type]: list } as EntityMap, selected: { type, id, entity: updated } as Selected };
+  }),
   updateField: (key, value) =>
     set((state) => {
       const sel = state.selected;

@@ -2,7 +2,8 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-export default function ModuleNav({ items }:{ items:{id:string; title:string; href:string}[] }){
+type NavItem = { id: string; title: string; href: string }
+export default function ModuleNav({ items }: { items: ReadonlyArray<NavItem> }){
   const pathname = usePathname()
   return (
     <aside className="w-64 shrink-0 border-r bg-emerald-50/50 p-4 hidden md:flex md:flex-col">

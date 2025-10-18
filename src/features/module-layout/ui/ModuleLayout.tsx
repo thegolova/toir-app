@@ -30,7 +30,7 @@ export default function ModuleLayout({
   }
 
   return (
-    <div className="min-h-[80vh] border rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-[16rem_16rem_1fr_20rem] bg-white">
+    <div className="min-h-[80vh] border rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-[16rem_16rem_1fr] bg-white">
       <MainNav />
       {moduleId ? (
         <ModuleNav items={sections} />
