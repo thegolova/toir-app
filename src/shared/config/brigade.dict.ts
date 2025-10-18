@@ -5,6 +5,7 @@ export const BRIGADE_DICTIONARY: Dictionary<Brigade> = {
   title: "Бригады",
   type: "BRIGADE",
   columns: [
+    { key: "description", title: "Описание" },
     { key: "name",      title: "Название" },
     { key: "code",      title: "Код" },
     { key: "leader",    title: "Бригадир" },

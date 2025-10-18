@@ -1,4 +1,4 @@
-export type EntityType = "SHIFT" | "BRIGADE";
+export type EntityType = "SHIFT";
 
 export interface BaseEntity<TType extends EntityType> {
   id: string;
@@ -18,14 +18,6 @@ export interface Shift extends BaseEntity<"SHIFT"> {
   updatedAt?: string;
 }
 
-export interface Brigade extends BaseEntity<"BRIGADE"> {
-  name: string;
-  code: string;
-  leader?: string;
-  unit?: string;
-  status?: "active" | "inactive";
-  updatedAt?: string;
-}
 
 /** Column/Field dictionary types for universal components */
 export type ColumnDef<T> = {

@@ -1,16 +1,10 @@
 "use client";
 import { create } from "zustand";
-import type { EntityType, Shift, Brigade, BaseEntity } from "@/shared/types";
+import type { EntityType, Shift, BaseEntity } from "@/shared/types";
 
-type EntityMap = {
-  SHIFT: Shift[];
-  BRIGADE: Brigade[];
-};
+type EntityMap = { SHIFT: Shift[] };
 
-type Selected =
-  | { type: "SHIFT"; id: string; entity: Shift }
-  | { type: "BRIGADE"; id: string; entity: Brigade }
-  | null;
+type Selected = { type: "SHIFT"; id: string; entity: Shift } | null;
 
 type State = {
   ui: { sidebarOpen: boolean };
@@ -72,29 +66,9 @@ const MOCK_SHIFTS: Shift[] = [
   },
 ];
 
-const MOCK_BRIGADES: Brigade[] = [
-  {
-    id: "b1",
-    type: "BRIGADE",
-    name: "Бригада 1",
-    code: "B1",
-    leader: "Иванов",
-    unit: "Цех 1",
-    status: "active",
-  },
-  {
-    id: "b2",
-    type: "BRIGADE",
-    name: "Бригада 2",
-    code: "B2",
-    leader: "Петров",
-    unit: "Цех 2",
-    status: "inactive",
-  },
-];
 
 export const useEntityStore = create<State & Actions>((set, get) => ({
-  data: { SHIFT: MOCK_SHIFTS, BRIGADE: MOCK_BRIGADES },
+  data: { SHIFT: MOCK_SHIFTS },
   selected: null,
   ui: { sidebarOpen: false },
   select: (row) =>

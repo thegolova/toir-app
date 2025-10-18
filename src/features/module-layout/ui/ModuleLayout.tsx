@@ -2,10 +2,10 @@
 import MainNav from "./MainNav";
 import ModuleNav from "./ModuleNav";
 import WorkspaceHeader from "./WorkspaceHeader";
-import RightSidebar from "@/features/right-sidebar/ui/RightSidebar";
-import { SHIFT_DICTIONARY } from "@/shared/config/shift.dict";
 import { usePathname } from "next/navigation";
 import { getSectionsFor } from "@/shared/config/modules";
+import { SHIFT_DICTIONARY } from "@/shared/config/shift.dict";
+import RightSidebar from "@/features/right-sidebar/ui/RightSidebar";
 
 export default function ModuleLayout({
   children,

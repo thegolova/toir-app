@@ -8,7 +8,7 @@ export const MAIN_MODULES = [
 
 export const TOIR_SECTIONS = [
   { id: "shifts", title: "Смены", href: "/toir/shifts" },
-  { id: "brigades", title: "Бригады (тест)", href: "/toir/brigades" },
+  { id: "section-2", title: "Раздел 2", href: "/toir/section-2" },
   { id: "section-3", title: "Раздел 3", href: "/toir/section-3" },
   { id: "section-4", title: "Раздел 4", href: "/toir/section-4" },
   { id: "section-5", title: "Раздел 5", href: "/toir/section-5" },
