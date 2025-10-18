@@ -11,7 +11,7 @@ type Props<T extends Record<string, unknown> & WithId> = {
 export default function RightSidebar<
   T extends Record<string, unknown> & WithId
 >({ dictionary }: Props<T>) {
-  const { selected, updateField } = useEntityStore();
+  const { selected, updateField, ui, closeSidebar } = useEntityStore();
   const entity = selected?.entity as unknown as T | undefined;
 
   const fields = useMemo(() => dictionary.fields, [dictionary.fields]);
@@ -23,7 +23,11 @@ export default function RightSidebar<
   }
 
   return (
-    <aside className="w-80 shrink-0 border-l bg-emerald-50/50 p-4 hidden md:flex md:flex-col">
+    <aside
+      className={`w-80 shrink-0 border-l bg-emerald-50/50 p-4 hidden md:flex md:flex-col transition-transform duration-200 ${
+        ui.sidebarOpen ? "translate-x-0" : "translate-x-full"
+      }`}
+    >
       <div className="text-sm font-semibold text-emerald-900/80">
         Редактирование
       </div>
