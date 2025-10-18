@@ -2,6 +2,7 @@
 import MainNav from './MainNav'
 import ModuleNav from './ModuleNav'
 import WorkspaceHeader from './WorkspaceHeader'
+import RightSidebar from '@/features/right-sidebar/ui/RightSidebar'
 import { SHIFT_DICTIONARY } from '@/shared/config/shift.dict'
 import { usePathname } from 'next/navigation'
 import { getSectionsFor } from '@/shared/config/modules'
@@ -32,6 +33,7 @@ export default function ModuleLayout({ children }:{ children: React.ReactNode })
         <WorkspaceHeader title={title} />
         <div>{children}</div>
       </div>
+      <RightSidebar dictionary={SHIFT_DICTIONARY} />
     </div>
   )
 }
