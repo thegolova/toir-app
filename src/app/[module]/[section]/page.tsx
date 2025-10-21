@@ -2,13 +2,16 @@
 import ModuleLayout from "@/features/module-layout/ui/ModuleLayout";
 import EntityBrowser from "@/features/entity-browser/ui/EntityBrowser";
 import { SHIFT_DICTIONARY } from "@/shared/config/shift.dict";
+import { BRIGADE_DICTIONARY } from "@/shared/config/brigade.dict";
 import { useParams } from "next/navigation";
 
 
 export default function SectionPage() {
   const { module, section } = useParams<{ module: string; section: string }>();
   const isToir = module === "toir";
-  const dict = isToir && section === 'shifts' ? SHIFT_DICTIONARY : null;
+  const dict = isToir
+    ? (section === 'shifts' ? SHIFT_DICTIONARY : section === 'brigades' ? BRIGADE_DICTIONARY : null)
+    : null;
 
   return (
     <ModuleLayout>

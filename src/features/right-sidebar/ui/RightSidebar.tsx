@@ -10,7 +10,7 @@ type Props<T extends Record<string, unknown> & WithId> = {
 
 export default function RightSidebar<
   T extends Record<string, unknown> & WithId
->({ dictionary }: Props) {
+>({ dictionary }: Props<T>) {
   const { selected, ui, closeSidebar, updateEntity } = useEntityStore();
   const [draft, setDraft] = useState<T | undefined>(undefined);
 

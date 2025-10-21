@@ -1,10 +1,6 @@
 "use client";
 import { create } from "zustand";
-import type { EntityType, Shift, BaseEntity } from "@/shared/types";
-
-type EntityMap = { SHIFT: Shift[] };
-
-type Selected = { type: "SHIFT"; id: string; entity: Shift } | null;
+import type { EntityMap, Selected, EntityRegistry, Shift, EntityType, BaseEntity, Brigade } from "@/shared/types";
 
 type State = {
   ui: { sidebarOpen: boolean };

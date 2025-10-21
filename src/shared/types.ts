@@ -1,4 +1,4 @@
-export type EntityType = "SHIFT";
+export type EntityType = "SHIFT" | "BRIGADE";
 
 export interface BaseEntity<TType extends EntityType> {
   id: string;
@@ -19,19 +19,17 @@ export interface Shift extends BaseEntity<"SHIFT"> {
 }
 
 
-/* Column dictionary types for universal components */
+/** Column/Field dictionary types for universal components */
 export type ColumnDef<T> = {
   key: keyof T;
   title: string;
 };
 
-/* Field dictionary types for universal components */
 export type FieldDef<T> = {
   key: keyof T;
   label: string;
   type?: "text" | "select" | "date";
 };
-
 
 export type Dictionary<T> = {
   id: string;
@@ -39,45 +37,34 @@ export type Dictionary<T> = {
   type: EntityType;
   columns: readonly ColumnDef<T>[];
   fields: readonly FieldDef<T>[];
-  filters: readonly FilterDef<T>[];
 };
 
-export type SelectFilterDef<T> = {
-  field: keyof T;
-  type: "select" | "multiselect";
-  label: string;
-  options?: { label: string; value: T[keyof T] & (string | number | boolean) }[];
-};
 
-export type TextFilterDef<T> = {
-  field: keyof T;
-  type: "text";
-  label: string;
-};
+export interface Brigade extends BaseEntity<"BRIGADE"> {
+  fullName: string;           // ФИО
+  shiftCode?: string;         // Смена (код)
+  shiftName?: string;         // Смена (название)
+  role?: string;              // Роль: мастер, электромонтер и т.п.
+  group?: string;             // Группа/участок
+  status?: "active" | "inactive" | "on_leave";
+  phone?: string;
+  updatedAt?: string;         // YYYY-MM-DD HH:mm
+}
 
-export type DateRangeFilterDef<T> = {
-  field: keyof T;
-  type: "dateRange";
-  label: string;
-};
+// Регистр всех сущностей проекта для строгой типизации стора/универсальных компонентов
+export interface EntityRegistry {
+  SHIFT: Shift;
+  BRIGADE: Brigade;
+}
 
-export type BooleanFilterDef<T> = {
-  field: keyof T;
-  type: "boolean";
-  label: string;
-};
+export type EntityMap = { [K in keyof EntityRegistry]: EntityRegistry[K][] };
 
-export type NumberRangeFilterDef<T> = {
-  field: keyof T;
-  type: "numberRange";
-  label: string;
-};
-
-export type FilterDef<T> =
-  | SelectFilterDef<T>
-  | TextFilterDef<T>
-  | DateRangeFilterDef<T>
-  | BooleanFilterDef<T>
-  | NumberRangeFilterDef<T>;
-
-export type FiltersConfig<T> = readonly FilterDef<T>[];
+export type Selected =
+  | {
+      [K in keyof EntityRegistry]: {
+        type: K;
+        id: string;
+        entity: EntityRegistry[K];
+      };
+    }[keyof EntityRegistry]
+  | null;
