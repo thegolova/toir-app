@@ -5,6 +5,7 @@ export interface BaseEntity<TType extends EntityType> {
   type: TType;
 }
 
+/** SHIFT entity */
 export interface Shift extends BaseEntity<"SHIFT"> {
   name: string;
   code: string;
@@ -15,11 +16,23 @@ export interface Shift extends BaseEntity<"SHIFT"> {
   focus?: string;
   description?: string;
   status?: "active" | "inactive";
+  updatedAt?: string; 
+}
+
+/** BRIGADE entity */
+
+export interface Brigade extends BaseEntity<"BRIGADE"> {
+  fullName: string;   
+  shiftCode?: string; 
+  shiftName?: string; 
+  role?: string;      
+  group?: string;     
+  status?: "active" | "inactive" | "on_leave";
+  phone?: string;
   updatedAt?: string;
 }
 
-
-/** Column/Field dictionary types for universal components */
+/** Table & form types */
 export type ColumnDef<T> = {
   key: keyof T;
   title: string;
@@ -37,21 +50,52 @@ export type Dictionary<T> = {
   type: EntityType;
   columns: readonly ColumnDef<T>[];
   fields: readonly FieldDef<T>[];
+  // optional filters — see FilterDef below
+  filters?: FiltersConfig<T>;
 };
 
+/** Filters */
+export type SelectFilterDef<T> = {
+  field: keyof T;
+  type: "select" | "multiselect";
+  label: string;
+  options?: { label: string; value: T[keyof T] & (string | number | boolean) }[];
+};
 
-export interface Brigade extends BaseEntity<"BRIGADE"> {
-  fullName: string;           // ФИО
-  shiftCode?: string;         // Смена (код)
-  shiftName?: string;         // Смена (название)
-  role?: string;              // Роль: мастер, электромонтер и т.п.
-  group?: string;             // Группа/участок
-  status?: "active" | "inactive" | "on_leave";
-  phone?: string;
-  updatedAt?: string;         // YYYY-MM-DD HH:mm
-}
+export type TextFilterDef<T> = {
+  field: keyof T;
+  type: "text";
+  label: string;
+};
 
-// Регистр всех сущностей проекта для строгой типизации стора/универсальных компонентов
+export type DateRangeFilterDef<T> = {
+  field: keyof T;
+  type: "dateRange";
+  label: string;
+};
+
+export type BooleanFilterDef<T> = {
+  field: keyof T;
+  type: "boolean";
+  label: string;
+};
+
+export type NumberRangeFilterDef<T> = {
+  field: keyof T;
+  type: "numberRange";
+  label: string;
+};
+
+export type FilterDef<T> =
+  | SelectFilterDef<T>
+  | TextFilterDef<T>
+  | DateRangeFilterDef<T>
+  | BooleanFilterDef<T>
+  | NumberRangeFilterDef<T>;
+
+export type FiltersConfig<T> = readonly FilterDef<T>[];
+
+/** Canonical registry to keep store & UI strictly typed */
 export interface EntityRegistry {
   SHIFT: Shift;
   BRIGADE: Brigade;
