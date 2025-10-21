@@ -1,4 +1,4 @@
-# TOiR v6-type — Dynamic routes + Zustand store (type)
+# TOiR v0.12 — Dynamic routes + Zustand store
 
 - Динамические маршруты: `/[module]` и `/[module]/[section]`
 - Левая навигация: 5 модулей — ТОиР, Модуль 2–5
