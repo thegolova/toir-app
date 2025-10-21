@@ -23,12 +23,12 @@ export default function RightSidebar<
   };
 
   useEffect(() => {
-    if (ui.sidebarOpen && selected?.entity) {
-      setDraft(selected.entity as unknown as T);
-    } else if (!ui.sidebarOpen) {
+    if (!selected || selected.type !== dictionary.type) {
       setDraft(undefined);
+      return;
     }
-  }, [ui.sidebarOpen, selected]);
+    setDraft(selected.entity as unknown as T);
+  }, [selected, dictionary.type]);
 
   const onSave = () => {
     if (selected?.entity && draft) {
