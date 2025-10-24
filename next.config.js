@@ -1,2 +1,5 @@
 /** @type {import('next').NextConfig} */
-module.exports = { experimental: { appDir: true } };
+const nextConfig = {
+  // eslint: { ignoreDuringBuilds: false },
+};
+module.exports = nextConfig;
