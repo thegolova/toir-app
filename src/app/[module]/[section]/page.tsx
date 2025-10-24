@@ -4,14 +4,28 @@ import EntityBrowser from "@/features/entity-browser/ui/EntityBrowser";
 import { SHIFT_DICTIONARY } from "@/shared/config/shift.dict";
 import { BRIGADE_DICTIONARY } from "@/shared/config/brigade.dict";
 import { useParams } from "next/navigation";
-
+import { PRODUCT_DICTIONARY } from "@/shared/config/product.dict";
 
 export default function SectionPage() {
   const { module, section } = useParams<{ module: string; section: string }>();
   const isToir = module === "toir";
-  const dict = isToir
-    ? (section === 'shifts' ? SHIFT_DICTIONARY : section === 'brigades' ? BRIGADE_DICTIONARY : null)
-    : null;
+  
+  let dict = null;
+  if (isToir) {
+    switch (section) {
+      case "shifts":
+        dict = SHIFT_DICTIONARY;
+        break;
+      case "brigades":
+        dict = BRIGADE_DICTIONARY;
+        break;
+      case "products":
+        dict = PRODUCT_DICTIONARY;
+        break;
+      default:
+        dict = null;
+    }
+  }
 
   return (
     <ModuleLayout>

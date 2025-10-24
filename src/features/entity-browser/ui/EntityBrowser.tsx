@@ -1,5 +1,6 @@
 "use client";
 
+import QueryPanel from "@/features/query/ui/QueryPanel";
 import RightSidebar from "@/features/right-sidebar/ui/RightSidebar";
 import UniversalTable from "@/features/table/ui/UniversalTable";
 import { useEntityStore } from "@/shared/store/entityStore";
@@ -13,11 +14,15 @@ export default function EntityBrowser<T extends BaseEntity<EntityType>>({ dictio
 
   return (
     <div className="p-6 grid gap-3">
-      <UniversalTable
-        columns={dictionary.columns as { key: keyof T; title: string }[]}
-        data={rows}
-        onRowClick={(row) => select(row)}
-      />
+      <QueryPanel<T> data={rows} dictionary={dictionary} className="grid gap-3">
+        {(finalRows) => (
+          <UniversalTable
+            columns={dictionary.columns as { key: keyof T; title: string }[]}
+            data={finalRows}
+            onRowClick={(row) => select(row)}
+          />
+        )}
+      </QueryPanel>
 
       {(() => { 
         const { ui, closeSidebar } = useEntityStore(); 

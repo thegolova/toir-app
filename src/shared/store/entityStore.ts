@@ -13,7 +13,10 @@ type Actions = {
   closeSidebar: () => void;
   toggleSidebar: () => void;
   select: <K extends keyof EntityRegistry>(row: EntityRegistry[K]) => void;
-  updateEntity: <K extends keyof EntityRegistry, P extends keyof EntityRegistry[K]>(
+  updateEntity: <
+    K extends keyof EntityRegistry,
+    P extends keyof EntityRegistry[K]
+  >(
     key: P,
     value: EntityRegistry[K][P]
   ) => void;
@@ -116,12 +119,39 @@ export const useEntityStore = create<State & Actions>((set, get) => ({
         updatedAt: "2025-01-10 08:20",
       },
     ],
+    PRODUCT: [
+      {
+        id: "p1",
+        type: "PRODUCT",
+        name: "Кофеварка",
+        code: "CF-100",
+        price: 4990,
+        status: "active",
+      },
+      {
+        id: "p2",
+        type: "PRODUCT",
+        name: "Чайник",
+        code: "KT-200",
+        price: 2990,
+        status: "inactive",
+      },
+      {
+        id: "p3",
+        type: "PRODUCT",
+        name: "Тостер",
+        code: "TS-300",
+        price: 2590,
+        status: "active",
+      },
+    ],
   },
   selected: null,
 
   openSidebar: () => set((s) => ({ ui: { ...s.ui, sidebarOpen: true } })),
   closeSidebar: () => set((s) => ({ ui: { ...s.ui, sidebarOpen: false } })),
-  toggleSidebar: () => set((s) => ({ ui: { ...s.ui, sidebarOpen: !s.ui.sidebarOpen } })),
+  toggleSidebar: () =>
+    set((s) => ({ ui: { ...s.ui, sidebarOpen: !s.ui.sidebarOpen } })),
 
   select: (row) =>
     set(() => ({
@@ -138,7 +168,9 @@ export const useEntityStore = create<State & Actions>((set, get) => ({
         it.id === sel.id ? { ...it, [key as string]: value } : it
       ) as EntityMap[typeof sel.type];
 
-      const updated = list.find((it) => it.id === sel.id)! as import("@/shared/types").EntityRegistry[typeof sel.type];
+      const updated = list.find(
+        (it) => it.id === sel.id
+      )! as import("@/shared/types").EntityRegistry[typeof sel.type];
 
       return {
         data: { ...state.data, [sel.type]: list } as EntityMap,
